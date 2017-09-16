@@ -1,8 +1,7 @@
 There are several functions which manipulate other functions, these include `partial` and `flip`. It is somewhat of an open question as to how the resulting functions (lambdas) should be displayed.
 
 ## Displaying lambdas
-Lambdas anonymous functions. Currently these are displayed like `(flip ^)` or `(partial 0 +)`, but we could use a more notation:
-
+Lambdas anonymous functions. Currently these are displayed like `(flip ^)` or `(0 + partial)`, but we could use a more notation:
 
 1. `0 + partial :` would yield `{x -> x 0 +}`
 
@@ -10,7 +9,9 @@ And likewise:
 
 2. `^ flip :` would yield `{(x, y) -> x y ^}`
 
-Note that the `{}` needed be explicitly written as tokens are already blocked-off visually.
+Note that the `{}` needn't be explicitly written as tokens are already blocked-off visually. This lambda notation may scale better with combinations of `flip` and `partial`, such as:
+
+3. `2 ^ flip : partial :` would yield `{x -> x 2 ^}` instead of `(partial (flip ^) 2)`. Note that currently, an issue (#2) makes this display as `(2 flip partial)`
 
 ## Replacing `flip` and `partial` with pattern matching
 I am also not very happy with how `partial` works at the time-of-writing. Currently it only works for one argument at a time. This may or may not be the preferred method. It may be possible to implement a function that takes a list using the current binary partial, however whether or not that is possible, it currently often takes several steps to do something that might be made much simpler -- that is mapping a list over some function created with `partial` and `flip`.
