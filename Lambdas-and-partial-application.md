@@ -3,14 +3,13 @@ There are several functions which manipulate other functions, these include `par
 ## Displaying lambdas
 Lambdas anonymous functions. Currently these are displayed like `(flip ^)` or `(partial 0 +)`, but we could use a more notation:
 
-```
-0 + partial :` would yield `{x -> x 0 +}
-```
+
+1. `0 + partial :` would yield `{x -> x 0 +}`
+
 And likewise:
 
-```
-^ flip` would yield `{(x, y) -> x y ^}
-```
+2. `^ flip :` would yield `{(x, y) -> x y ^}`
+
 Note that the `{}` needed be explicitly written as tokens are already blocked-off visually.
 
 ## Replacing `flip` and `partial` with pattern matching
