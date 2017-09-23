@@ -1,0 +1,2 @@
+Part of the features of McIlroy, as inspired by Backus' paper "Can Programming be Liberated from the von Neuman Bottleneck?" is to be pointfree (without named arguments). However it may not be possible (or at least convenient to express all programs without variables. We may be able, without too much difficulty to still have named parameters in saved functions.
+Another feature that might also help with expressiveness without introducing assignment and variables, would be a `where` clause, like Haskell's.
